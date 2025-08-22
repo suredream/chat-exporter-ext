@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Exporter",
+  "version": "1.0.0",
+  "description": "Export AI chat conversations to Markdown format",
+  "permissions": ["activeTab", "scripting", "downloads", "contextMenus", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {},
+  "content_scripts": [
+    {
+      "matches": ["*://chat.openai.com/*", "*://chatgpt.com/*", "*://copilot.microsoft.com/*", "*://gemini.google.com/*", "*://aistudio.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "commands": {
+    "export_chat": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Shift+Command+L"
+      },
+      "description": "Export current chat to Markdown"
+    }
+  }
+}
